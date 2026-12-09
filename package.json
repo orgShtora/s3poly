@@ -1,0 +1,70 @@
+{
+  "name": "@shtora/s3poly",
+  "version": "0.1.0",
+  "description": "Streaming XChaCha20-Poly1305 encryption and S3-compatible upload helpers using libsodium secretstream.",
+  "author": "@shtora",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "bun build src/index.ts --outdir dist --target node --sourcemap --external @aws-sdk/client-s3 --external @aws-sdk/s3-request-presigner && bun x tsc --emitDeclarationOnly",
+    "typecheck": "tsc --noEmit",
+    "test": "bun run test:unit",
+    "test:watch": "bunx vitest src/crypto.test.ts src/format.test.ts src/index.test.ts src/s3.test.ts",
+    "test:coverage": "bunx vitest run --coverage src/crypto.test.ts src/format.test.ts src/index.test.ts src/s3.test.ts",
+    "test:integration": "bunx vitest run src/integration-r2.test.ts",
+    "test:unit": "bunx vitest run src/crypto.test.ts src/format.test.ts src/index.test.ts src/s3.test.ts",
+    "lint": "bunx biome check .",
+    "format": "bunx biome format --write .",
+    "prepublishOnly": "bun run typecheck && bun run lint && bun run build && bun run test"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/s3-request-presigner": "^3.1175.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2",
+    "@types/bun": "^1.4.5",
+    "@vitest/coverage-v8": "^5.1.1",
+    "libsodium-wrappers": "0.8.4",
+    "typescript": "^5",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "bun": ">=1.0.0"
+  },
+  "license": "MIT",
+  "keywords": [
+    "encryption",
+    "s3",
+    "cloudflare-r2",
+    "client-side",
+    "xchacha20",
+    "secretstream",
+    "libsodium",
+    "s3-encryption",
+    "r2-storage",
+    "data-at-rest",
+    "shtora"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orgShtora/sdk-cloud.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
